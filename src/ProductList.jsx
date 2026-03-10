@@ -3,14 +3,16 @@ import React from "react";
 function ProductList({ products }) {
 
     if (products.length === 0) {
-        return <p>No products found</p>;
+        return <p className="no-products">No products found</p>;
     }
 
     return (
-        <ul style={{ marginTop: "20px" }}>
+        <ul className="product-list">
             {products.map((product) => (
-                <li key={product.id} style={{ marginBottom: "10px" }}>
-                    {product.name} - {product.category} - ₹{product.price}
+                <li key={product.id} className="product-item">
+                    <div className="product-name">{product.name}</div>
+                    <div className="product-category">{product.category}</div>
+                    <div className="product-price">₹{product.price}</div>
                 </li>
             ))}
         </ul>

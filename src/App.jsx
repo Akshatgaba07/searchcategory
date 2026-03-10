@@ -27,29 +27,33 @@ function App() {
   });
 
   return (
-    <div style={{ padding: "20px", fontFamily: "Arial" }}>
-      <h2>Product Search and Category Filter</h2>
+    <div className="app-container">
+      <div className="app-header">
+        <h2>Product Search and Category Filter</h2>
+      </div>
 
-      {/* Search Box */}
-      <input
-        type="text"
-        placeholder="Search product..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        style={{ padding: "8px", marginRight: "10px" }}
-      />
+      <div className="search-filter-container">
+        {/* Search Box */}
+        <input
+          type="text"
+          placeholder="Search product..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="search-input"
+        />
 
-      {/* Category Filter */}
-      <select
-        value={category}
-        onChange={(e) => setCategory(e.target.value)}
-        style={{ padding: "8px" }}
-      >
-        <option value="All">All</option>
-        <option value="Electronics">Electronics</option>
-        <option value="Clothing">Clothing</option>
-        <option value="Home">Home</option>
-      </select>
+        {/* Category Filter */}
+        <select
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          className="category-select"
+        >
+          <option value="All">All</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Clothing">Clothing</option>
+          <option value="Home">Home</option>
+        </select>
+      </div>
 
       {/* Product List */}
       <ProductList products={filteredProducts} />
